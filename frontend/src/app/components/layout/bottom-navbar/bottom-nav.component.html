@@ -1,0 +1,15 @@
+<div class="fixed bottom-0 left-0 z-50 w-full h-16 bg-lgray">
+  <div class="flex flex-row justify-center h-full mx-auto font-medium">
+    @for (item of items; track $index) {
+      <button
+        (click)="goTo(item.route)"
+        type="button"
+        class="inline-flex flex-col items-center w-full justify-center px-5 hover:bg-ff group border-dgray"
+        [ngClass]="{ 'bg-ff': item.isActive, 'border-r-2': $index >= 0 && $index < items.length - 1, 'border-l-2': $index > 0 }"
+      >
+        <ng-icon [name]="item.icon" class="text-sm text-gray-500 group-hover:text-white" [ngClass]="{ 'text-white': item.isActive }" />
+        <span class="text-sm text-gray-500 group-hover:text-white" [ngClass]="{ 'text-white': item.isActive }">{{ item.label }}</span>
+      </button>
+    }
+  </div>
+</div>

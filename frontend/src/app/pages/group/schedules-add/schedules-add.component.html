@@ -1,0 +1,27 @@
+<group-top-nav title="Termin erstellen" />
+<div class="bg-ff h-4"></div>
+
+<div class="flex flex-col min-h-full pb-4 pt-2 px-4">
+  <div class="flex items-center py-2.5 hover:underline" (click)="createSchedule('Training erstellen', schedule.TRAINING)">
+    <ng-icon name="heroFire" class="text-4xl text-ff"></ng-icon>
+    <div class="ml-2 text-ff text-lg font-semibold">Training</div>
+    <ng-icon name="heroChevronRight" class="text-xl ml-auto text-gray-400"></ng-icon>
+  </div>
+  <hr />
+  <div class="flex items-center py-2.5 hover:underline" (click)="createSchedule('Wettkampf erstellen', schedule.BEWERB)">
+    <ng-icon name="heroTrophy" class="text-4xl text-ff"></ng-icon>
+    <div class="ml-2 text-ff text-lg font-semibold">Wettkampf</div>
+    <ng-icon name="heroChevronRight" class="text-xl ml-auto text-gray-400"></ng-icon>
+  </div>
+  <hr />
+  <div class="flex items-center py-2.5 hover:underline" (click)="createSchedule('Event erstellen', schedule.EVENT)">
+    <ng-icon name="heroFire" class="text-4xl text-ff"></ng-icon>
+    <div class="ml-2 text-ff text-lg font-semibold">Event</div>
+    <ng-icon name="heroChevronRight" class="text-xl ml-auto text-gray-400"></ng-icon>
+  </div>
+  <hr />
+
+  <div class="flex justify-center mt-8 mb-2">
+    <button class="bg-ff text-white py-2.5 px-3.5 rounded hover:underline font-semibold" type="button" routerLink="/group/schedules" routerLinkActive="active" ariaCurrentWhenActive="page">Zurück zu den Terminen</button>
+  </div>
+</div>

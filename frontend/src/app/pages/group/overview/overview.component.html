@@ -1,0 +1,105 @@
+<div class="flex flex-col min-h-full pb-16">
+  <group-top-nav title="Übersicht" />
+
+  <div class="bg-ff h-64">
+    <div class="text-center mt-8 mb-6">
+      <ng-icon name="heroCalendarDays" class="text-8xl text-white"></ng-icon>
+    </div>
+    <div class="text-white text-center text-xl font-semibold">Hallo {{ userMember?.memberName }}!</div>
+    <div class="text-white text-center text-sm">Du hast {{ schedulesFormatted.length }} anstehende Termine</div>
+  </div>
+  <div class="pt-4 px-4">
+    <div class="text-base font-semibold text-gray-400 pt-5">Nächste Termine</div>
+
+    @if (this.schedulesFormatted.length == 0) {
+      <br />
+      <div class="rounded py-3 px-4 border border-gray-400 text-gray-400 text-center font-medium mb-2">Du hast keine anstehenden Termine</div>
+    } @else {
+      <div class="mb-2 w-full">
+        @for (schedule of this.schedulesFormatted; track $index) {
+          <div class="mt-4 rounded border border-gray-400 flex flex-col" id="schedule-card">
+            <div class="py-3 px-4 bg-ff text-white flex items-center" id="header" (click)="viewSchedule(schedule._id)">
+              <div class="pr-3">
+                <div class="text-lg font-semibold">{{ schedule.day }}</div>
+                <div class="text-sm">{{ schedule.date }}</div>
+              </div>
+              <div class="pl-3 border-l border-white text-lg font-semibold hover:underline">{{ schedule.title }}</div>
+              <div class="ml-auto">
+                <ng-icon name="heroChevronRight" class="text-xl"></ng-icon>
+              </div>
+            </div>
+
+            <div class="py-4 px-3 text-gray-600" id="content">
+              <p><b>Beginn:</b> {{ schedule.time }}</p>
+              <div class="break-words">{{ schedule.comment }}</div>
+            </div>
+
+            <div class="border-t border-gray-300 inline-block" id="footer">
+              <div class="flex justify-center w-full relative">
+                @if (schedule.reaction == this.reactionEnum.YES) {
+                  <button class="py-3 text-white flex flex-1 justify-center bg-accept">
+                    <ng-icon name="heroHandThumbUpSolid" class="text-2xl"></ng-icon>
+                  </button>
+                } @else {
+                  <button class="py-3 text-gray-900 flex flex-1 justify-center" (click)="reactToSchedule(schedule._id, this.reactionEnum.YES, 'Termin zusagen', 'success')">
+                    <ng-icon name="heroHandThumbUpSolid" class="text-2xl"></ng-icon>
+                  </button>
+                }
+
+                @if (schedule.reaction == this.reactionEnum.MAYBE) {
+                  <button class="py-3 border-l border-gray-300 text-white flex flex-1 justify-center bg-question">
+                    <ng-icon name="heroQuestionMarkCircleSolid" class="text-2xl"></ng-icon>
+                  </button>
+                } @else {
+                  <button class="py-3 border-l border-gray-300 text-gray-900 flex flex-1 justify-center" (click)="reactToSchedule(schedule._id, this.reactionEnum.MAYBE, 'Teilnahme unsicher', 'question')">
+                    <ng-icon name="heroQuestionMarkCircleSolid" class="text-2xl"></ng-icon>
+                  </button>
+                }
+
+                @if (schedule.reaction == this.reactionEnum.NO) {
+                  <button class="py-3 border-l border-gray-300 text-white bg-cancel flex flex-1 justify-center">
+                    <ng-icon name="heroHandThumbDownSolid" class="text-2xl"></ng-icon>
+                  </button>
+                } @else {
+                  <button class="py-3 border-l border-gray-300 text-gray-900 flex flex-1 justify-center" (click)="reactToSchedule(schedule._id, this.reactionEnum.NO, 'Absagen', 'error')">
+                    <ng-icon name="heroHandThumbDownSolid" class="text-2xl"></ng-icon>
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+    <div class="flex justify-center mt-4 mb-2">
+      <button class="bg-ff text-white py-2.5 px-3.5 rounded hover:underline font-semibold" type="button" (click)="router.navigate(['group/schedules'])">Alle Termine anzeigen</button>
+    </div>
+
+    <div class="flex justify-between mb-0.5 mt-6">
+      <div class="text-base font-semibold text-gray-400">Gruppenchat</div>
+      <a class="text-base font-semibold text-ff hover:underline flex items-center" (click)="router.navigate(['group/chat'])">
+        <div>Chat</div>
+        <ng-icon name="heroPlus" class="ml-2"></ng-icon>
+      </a>
+    </div>
+    <hr />
+
+    @if (this.groupChat.length == 0) {
+      <div class="rounded py-3 px-4 border border-gray-400 text-gray-400 text-center font-medium mb-2 mt-4">Es gibt keine Nachrichten</div>
+    } @else {
+      @for (item of groupChat; track $index) {
+        @if ($index < 3) {
+          <div class="opacity-80 my-3" id="chat">
+            <div class="flex items-center" id="chat-user">
+              <ng-icon name="heroUserCircle" size="2em" class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900"></ng-icon>
+              <div class="text-sm text-ff font-semibold ml-1.5">{{ item.userName }}</div>
+              <div class="text-sm text-gray-400 ml-auto">{{ item.date }}</div>
+            </div>
+            <div class="mt-3 text-sm text-gray-600 break-words" id="chat-content">{{ item.message }}</div>
+          </div>
+          <hr />
+        }
+      }
+    }
+  </div>
+</div>

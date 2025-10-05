@@ -1,0 +1,33 @@
+@for (group of history; track $index) {
+  <h1 class="pl-2 pb-1 pt-1 block bg-gray-600 text-white">Gruppe: {{ group.name }}</h1>
+  @for (groupHistory of group.history; track $index) {
+    <div class="grid divide-y divide-neutral-200 px-2 py-[10px]" [ngClass]="group.history.length - 1 > $index ? 'border-b-2' : ''">
+      <details class="group">
+        <summary class="flex justify-between items-center font-medium cursor-pointer list-none">
+          <span> {{ groupHistory.date | date: 'd.M.yy @ HH:mm' }} &nbsp;&nbsp; {{ getSsFromMs(groupHistory.score) + getFaultSum(groupHistory.faults) }}.{{ getMsWithoutSs(groupHistory.score) }} (f {{ getFaultSum(groupHistory.faults) }})</span>
+          <span class="transition group-open:rotate-180">
+            <ng-icon class="h-8" name="heroChevronDownSolid"></ng-icon>
+          </span>
+        </summary>
+
+        <div class="border-l-2 border-gray-600 pl-3 mt-2 pt-3">
+          <ul class="">
+            @for (fault of groupHistory.faults; track $index) {
+              <li>+{{ getFaultPenalty(fault) }}&nbsp;&nbsp;{{ getFaultText(fault) }}</li>
+            }
+          </ul>
+
+          <h3 class="mt-2">Breakpoints</h3>
+          <hr />
+          <ul class="pt-3">
+            @for (breakpoint of groupHistory.breakpoints; track $index) {
+              <li>
+                <span class="mr-4">{{ $index }}:</span> {{ getSsFromMs(breakpoint) }}.{{ getMsWithoutSs(breakpoint) }}
+              </li>
+            }
+          </ul>
+        </div>
+      </details>
+    </div>
+  }
+}

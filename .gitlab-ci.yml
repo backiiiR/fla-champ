@@ -1,0 +1,72 @@
+stages:
+  - frontend
+  - backend
+  - release
+
+variables:
+  PACKAGE_PATH_FRONTEND: ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${CI_PROJECT_NAME}/${CI_COMMIT_TITLE}/frontend.zip
+  PACKAGE_PATH_BACKEND: ${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${CI_PROJECT_NAME}/${CI_COMMIT_TITLE}/backend.zip
+  SEMANTIC_V_REGEX: /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/
+
+# Run build if commit is on main branch and fullfills semantic versioning
+# Push the build to gitlab package registry
+frontend:
+  stage: frontend
+  image: node:20
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TITLE =~ $SEMANTIC_V_REGEX
+  script:
+    - cd frontend
+    - pnpm ci --frozen-lockfile
+    - pnpm run build
+    - apt update && apt install zip
+    - zip -qr $CI_COMMIT_TITLE ./dist ./android ./ios
+    - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file $CI_COMMIT_TITLE "$PACKAGE_PATH_FRONTEND"'
+  artifacts:
+    paths:
+      - dist
+      - ios
+      - android
+    expire_in: 1 week
+  tags:
+    - shared
+
+backend:
+  stage: backend
+  image: node:20
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TITLE =~ $SEMANTIC_V_REGEX
+  script:
+    - cd backend
+    - pnpm ci --frozen-lockfile
+    - pnpm run build
+    - apt update && apt install zip
+    - zip -qr $CI_COMMIT_TITLE ./dist
+    - 'curl --header "JOB-TOKEN: $CI_JOB_TOKEN" --upload-file $CI_COMMIT_TITLE "$PACKAGE_PATH_BACKEND"'
+  artifacts:
+    paths:
+      - dist
+    expire_in: 1 week
+  tags:
+    - shared
+
+# Create an entry on gitlab releases
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  needs:
+    - job: frontend
+    - job: backend
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TITLE =~ $SEMANTIC_V_REGEX
+  script:
+    - echo "running release_job for $CI_COMMIT_TITLE"
+  release:
+    tag_name: '$CI_COMMIT_TITLE'
+    description: 'Created by GitLab CI/CD - $CI_COMMIT_TITLE'
+    assets:
+      links:
+        - name: 'Download !! -> Version: $CI_COMMIT_TITLE'
+          url: '$PACKAGE_PATH'
+  tags:
+    - shared

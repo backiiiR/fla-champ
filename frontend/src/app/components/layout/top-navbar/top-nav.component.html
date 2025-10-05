@@ -1,0 +1,7 @@
+<div class="bg-ff text-center text-white text-2xl font-medium h-10 flex flex-col justify-center" (click)="call()">
+  @if ($title() === 'back') {
+    <div class="w-full h-full flex flex-row justify-start items-center"><ng-icon name="heroChevronLeft" /> &nbsp;&nbsp; Zurückgehen</div>
+  } @else {
+    {{ $title() }}
+  }
+</div>

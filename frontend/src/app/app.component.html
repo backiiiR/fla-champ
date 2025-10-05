@@ -1,0 +1,11 @@
+@if (signalMainTopNav()) {
+  <top-nav />
+}
+
+<div class="w-full overflow-y-scroll" ngClass="h-[calc(100vh-{{ $topNavHeight() }}-{{ $bottomNavHeight() }})]">
+  <router-outlet />
+</div>
+
+@if (signalMainBottomNav()) {
+  <bottom-nav />
+}

@@ -1,0 +1,74 @@
+<div class="bg-ff flex flex-col min-h-full pl-4 pr-4">
+  <div class="bg-white rounded p-4 mt-16">
+    @if (submitError) {
+      <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
+        <strong class="font-bold">{{ submitError }}</strong>
+        <span class="absolute top-0 bottom-0 right-0 px-4 py-3">
+          <svg class="fill-current h-6 w-6 text-red-500" role="button" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+            <title>Close</title>
+            <path
+              d="M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z"
+            />
+          </svg>
+        </span>
+      </div>
+    }
+    <div class="mb-4">
+      <h1 class="text-center text-2xl font-bold mt-5 mb-2.5 text-gray-700">Willkommen</h1>
+      <p class="text-center text-gray-600 mt-2">Schön, dass du zurück bist. Logge dich jetzt ein und tritt in Kontakt mit deinen Teamkollegen.</p>
+    </div>
+
+    <div class="mt-4" [formGroup]="loginForm">
+      <div class="relative mx-auto max-w-xs">
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          class="block px-2.5 pb-2.5 pt-4 w-full text-center text-base text-gray-900 bg-transparent rounded-lg border-1 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+          placeholder=" "
+        />
+        <label
+          for="email"
+          class="absolute text-base text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 top-2 left-1/2 z-10 origin-[0] bg-white dark:bg-gray-900 px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:text-sm peer-focus:-translate-y-1/2 -translate-x-1/2 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+          >E-Mail</label
+        >
+      </div>
+      @if (loginForm.controls['email'].hasError('required') && loginForm.controls['email'].touched) {
+        <div class="text-red-500 text-sm">E-Mail ist ein Pflichtfeld.</div>
+      }
+      @if (loginForm.controls['email'].hasError('email') && loginForm.controls['email'].touched) {
+        <div class="text-red-500 text-sm">Bitte gib eine gültige E-Mail-Adresse ein.</div>
+      }
+
+      <div class="relative mx-auto max-w-xs mt-4">
+        <input
+          type="password"
+          id="password"
+          formControlName="password"
+          class="block px-2.5 pb-2.5 pt-4 w-full text-center text-base text-gray-900 bg-transparent rounded-lg border-1 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+          placeholder=" "
+        />
+        <label
+          for="password"
+          class="absolute text-base text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 top-2 left-1/2 z-10 origin-[0] bg-white dark:bg-gray-900 px-2 peer-focus:px-2 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:text-sm peer-focus:-translate-y-1/2 -translate-x-1/2 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+          >Passwort</label
+        >
+      </div>
+      @if (loginForm.controls['password'].hasError('required') && loginForm.controls['password'].touched) {
+        <div class="text-red-500 text-sm">Passwort ist ein Pflichtfeld.</div>
+      }
+    </div>
+
+    <div class="mt-8">
+      <button class="bg-ff text-white py-2 px-4 rounded w-full hover:underline" type="button" (click)="submit()">Einloggen</button>
+    </div>
+  </div>
+
+  <button class="mt-16 mb-2 bg-ff text-white py-2 px-4 rounded w-full border-white border-2 flex items-center hover:underline" routerLink="/group/create-group" routerLinkActive="active" ariaCurrentWhenActive="page">
+    <ng-icon name="heroPlusCircle" class="text-3xl"></ng-icon>
+    <div class="ml-4">Neue Gruppe anlegen</div>
+    <div class="ml-auto flex items-center">
+      <ng-icon name="heroChevronRight" class="text-lg"></ng-icon>
+    </div>
+  </button>
+</div>

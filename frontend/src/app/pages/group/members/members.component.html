@@ -1,0 +1,36 @@
+<group-top-nav title="Mitglieder" />
+
+<div class="flex flex-col h-[calc(100vh-2.5rem-4rem)] pb-4">
+  <div class="bg-ff h-64">
+    <div class="text-center mb-1">
+      <ng-icon name="heroUserCircle" class="text-8xl text-white"></ng-icon>
+    </div>
+    <div class="text-white text-center text-xl font-semibold mb-4">Mitglieder</div>
+  </div>
+
+  @if (isAdmin) {
+    <div class="flex flex-wrap justify-center items-center text-center p-5 max-w-full min-h-16 margin-auto">
+      <button class="bg-ff text-white py-2.5 px-3.5 rounded hover:underline font-semibold" type="button" (click)="copyGroupTokenToClipboard()">Einladungstoken kopieren</button>
+    </div>
+  }
+
+  <div class="pt-4 px-4">
+    @defer (when group) {
+      @for (member of group.members; track $index) {
+        <div class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group">
+          <ng-icon name="heroUserCircle" size="2em" class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900"></ng-icon>
+          &nbsp;
+          <span class="flex-1 ms-3 whitespace-nowrap">{{ member.memberName }}</span>
+          <span>
+            @if (isAdmin) {
+              <a (click)="updateMember(member.userId)"><ng-icon name="heroPencil" size="2em" class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900"></ng-icon>&nbsp;&nbsp;</a>
+              @if (member.userId !== this.userMember.userId) {
+                <a (click)="removeMember(member.userId)"> <ng-icon name="heroTrash" size="2em" class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900"></ng-icon></a>
+              }
+            }
+          </span>
+        </div>
+      }
+    }
+  </div>
+</div>

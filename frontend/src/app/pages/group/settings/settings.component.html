@@ -1,0 +1,73 @@
+@if (this.hasActiveGroup) {
+  <group-top-nav title="Einstellungen" />
+  <div class="bg-ff h-4"></div>
+} @else {}
+
+<div class="bg-ff flex flex-col h-[calc(100vh-2.5rem-4rem)] pl-4 pr-4 justify-center align-middle">
+  @if (step == 0) {
+    <div class="bg-white rounded p-4">
+      <div class="flex justify-center items-center py-3">
+        <div class="font-semibold text-xl">Meine Einstellungen</div>
+      </div>
+      <hr class="mb-3" />
+
+      <div class="flex items-center hover:underline py-3" (click)="updateUser()">
+        <ng-icon name="heroUserCircle" class="text-3xl text-ff"></ng-icon>
+        <div class="ml-4">Account</div>
+      </div>
+      <hr />
+
+      <div class="flex items-center hover:underline py-3" (click)="step1()">
+        <ng-icon name="heroUserGroup" class="text-3xl text-ff"></ng-icon>
+        <div class="ml-4">Gruppen</div>
+      </div>
+      <hr />
+
+      <div class="flex items-center hover:underline py-3" (click)="logout()">
+        <ng-icon name="heroPower" class="text-3xl text-ff"></ng-icon>
+        <div class="ml-4">Ausloggen</div>
+      </div>
+
+      @if (!this.hasActiveGroup) {
+        <hr />
+        <div class="flex justify-center items-center pt-8">
+          <button class="bg-ff text-white py-2.5 px-12 rounded hover:underline font-semibold" type="button" (click)="_router.navigate(['group/select-group'])">Zur Gruppenselektierung</button>
+        </div>
+      }
+    </div>
+  }
+
+  @if (step == 1) {
+    <div class="bg-white rounded p-4">
+      <div class="flex justify-center items-center py-3">
+        <div class="font-semibold text-xl">Meine Gruppen</div>
+      </div>
+      <hr class="mb-3" />
+
+      @if (groupInfo.length == 0) {
+        <div class="flex items-center py-3 justify-center">Keine Gruppen vorhanden</div>
+      } @else {
+        @for (group of groupInfo; track $index) {
+          <div class="flex items-center py-3">
+            <img src="../../../../assets/img/group/fire-station.png" />
+            <div class="ml-4">{{ group['name'] }}</div>
+            <div class="ml-auto flex items-center">
+              @if (group['role'] == 'ADMIN') {
+                <div (click)="renameGroupModal(group['_id'], group['name'])"><ng-icon name="heroPencil" class="text-2xl mr-5"></ng-icon></div>
+                <div (click)="deleteGroupModal(group['_id'])"><ng-icon name="heroTrash" class="text-2xl"></ng-icon></div>
+              } @else {
+                <!--<div (click)="leaveGroupModal(group['_id'])"><ng-icon name="heroArrowRightStartOnRectangle" class="text-2xl"></ng-icon></div>-->
+              }
+            </div>
+          </div>
+          <hr />
+        }
+      }
+
+      <hr />
+      <div class="flex justify-center items-center pt-8">
+        <button class="bg-ff text-white py-2.5 px-12 rounded hover:underline font-semibold" type="button" (click)="step = 0">Zurück</button>
+      </div>
+    </div>
+  }
+</div>

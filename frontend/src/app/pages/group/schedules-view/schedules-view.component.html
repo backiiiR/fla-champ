@@ -1,0 +1,62 @@
+<group-top-nav title="Termindetails" />
+
+@if (isAdministrator) {
+  <div class="absolute top-4 right-5 flex">
+    <div class="mr-3" (click)="updateSchedule()">
+      <ng-icon name="heroPencil" size="1.5em" class="w-3 h-3 text-white"></ng-icon>
+    </div>
+    <div (click)="deleteSchedule()">
+      <ng-icon name="heroTrash" size="1.5em" class="w-3 h-3 text-white"></ng-icon>
+    </div>
+  </div>
+}
+
+<div class="flex flex-col min-h-full pb-16">
+  <div class="bg-ff h-28 mb-4">
+    <div class="text-white text-center text-3xl font-semibold mt-6">{{ this.activeSchedule?.type }}</div>
+    @if (true) {
+      <div class="text-white text-center text-sm">{{ this.date }} - {{ this.time }} Uhr</div>
+    }
+  </div>
+  <div class="px-4 mb-8">
+    <div class="mb-8">
+      <div class="border-b-2 border-gray-900 font-bold text-gray-900">Zugesagt</div>
+      @for (item of formattedReactions; track $index) {
+        @if (item.reaction === 'YES') {
+          <div class="flex py-2 items-center align-middle">
+            <div class="pr-2"><ng-icon name="heroUserCircle" size="2em" class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900"></ng-icon></div>
+            <div class="text-gray-900">{{ item.name }}</div>
+          </div>
+          <hr />
+        }
+      }
+    </div>
+    <div class="mb-8">
+      <div class="border-b-2 border-gray-900 py-1 font-bold text-gray-900">Unsicher</div>
+      @for (item of formattedReactions; track $index) {
+        @if (item.reaction === 'MAYBE') {
+          <div class="flex py-2 items-center align-middle">
+            <div class="pr-2"><ng-icon name="heroUserCircle" size="2em" class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900"></ng-icon></div>
+            <div class="text-gray-900">{{ item.name }}</div>
+          </div>
+          <hr />
+        }
+      }
+    </div>
+    <div class="mb-8">
+      <div class="border-b-2 border-gray-900 py-1 font-bold text-gray-900">Abgesagt</div>
+      @for (item of formattedReactions; track $index) {
+        @if (item.reaction === 'NO') {
+          <div class="flex py-2 items-center align-middle">
+            <div class="pr-2"><ng-icon name="heroUserCircle" size="2em" class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900"></ng-icon></div>
+            <div class="text-gray-900">{{ item.name }}</div>
+          </div>
+          <hr />
+        }
+      }
+    </div>
+  </div>
+  <div class="flex justify-center mt-4 mb-2">
+    <button class="bg-ff text-white py-2.5 px-12 rounded hover:underline font-semibold" type="button" (click)="navigateToSchedules()">Schließen</button>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="m-auto w-full h-full pt-2 flex flex-col flex-none justify-center items-center text-center">
+  <section class="h-1/4 w-full">
+    <h1 class="text-xl font-medium mb-3">Offene Positionen</h1>
+    <div class="flex justify-evenly w-full">
+      @for (pos of openPositionsList; track $index) {
+        <img class="rounded-md w-[calc(100vw/9-13.5px)]" src="../../../../assets/img/positions/{{ pos }}.svg" />
+      }
+    </div>
+  </section>
+
+  <section class="h-1/4">
+    @if (drawnPosition) {
+      <img class="rounded-md mx-1 h-4/5" src="../../../../assets/img/positions/{{ drawnPosition }}.svg" />
+      <h1 class="text-xl font-semibold">{{ drawnPosition }}</h1>
+    } @else {}
+  </section>
+
+  <section class="h-1/4 flex align-middle">
+    @if (openPositionsList.length > 0) {
+      <img class="m-auto" src="../../../../assets/img/run/dice.png" (click)="roll()" />
+    } @else {
+      <ng-icon name="heroArrowPath" class="text-6xl m-auto place-self-center" (click)="reset()"></ng-icon>
+    }
+  </section>
+
+  <section class="h-1/4 w-full">
+    <h1 class="text-xl font-medium mb-3">Gezogene Positionen</h1>
+    <div class="flex justify-evenly">
+      @for (pos of drawnPositionsList; track $index) {
+        <img class="rounded-md w-[calc(100vw/9-13.5px)]" src="../../../../assets/img/positions/{{ pos }}.svg" alt="ATRF" />
+      }
+    </div>
+  </section>
+</div>

@@ -1,0 +1,98 @@
+<div class="p-2 text-center">
+  <section class="mb-4">
+    <span class="block">{{ getCurrentTime() | date: 'HH:mm @ d.M.yy' }}</span>
+    <span class="block text-5xl font-semibold mt-8 mb-2"> {{ getCounterSeconds(counter) }}<br /> </span>
+    <span class="block text-lg"> {{ getCounterMilliseconds(counter) }}<br /> </span>
+
+    <div class="block overflow-x-scroll w-full text-center min-h-12 mb-3 mt-4 whitespace-nowrap">
+      @for (item of countList; track $index) {
+        <div class="min-w-24 inline-flex flex-col">
+          <span class="text-xs">{{ $index }}</span>
+          <span class="">
+            <span class="text-base font-semibold">{{ getCounterSeconds(item) }}</span>
+            <span class="text-sm">.{{ getCounterMilliseconds(item) }}</span>
+          </span>
+        </div>
+      }
+    </div>
+
+    <div class="w-full flex flex-row items-center justify-evenly">
+      <button (click)="clearTimer()" [disabled]="buttonStopDisabled" [ngClass]="buttonStopDisabled ? 'text-gray-500' : ''"><ng-icon name="heroStopCircle" size="5rem" /></button>
+
+      @if (!running) {
+        <button (click)="startTimer()" [disabled]="buttonPlayDisabled" [ngClass]="buttonPlayDisabled ? 'text-gray-500' : ''"><ng-icon name="heroPlayCircle" size="8rem" /></button>
+      } @else {
+        <button (click)="startTimer()" [disabled]="buttonPlayDisabled" [ngClass]="buttonPlayDisabled ? 'text-gray-500' : ''"><ng-icon name="heroPauseCircle" size="8rem" /></button>
+      }
+
+      <button (click)="addTime()" [disabled]="buttonAddDisabled" [ngClass]="buttonAddDisabled ? 'text-gray-500' : ''"><ng-icon name="heroPlusCircle" size="5rem" /></button>
+    </div>
+  </section>
+
+  @if (isInRun) {
+    <button id="dropdownDefaultButton" class="flex text-black bg-kmd p-2 w-full items-center" [ngClass]="dropdownOpen ? 'rounded-t-lg' : 'rounded-lg'" type="button" (click)="dropdownOpen = !dropdownOpen">
+      <span class="text-left w-full"> Fehler hinzufügen </span>
+      <ng-icon class="block m-0 text-right" name="heroPlusSolid" />
+    </button>
+
+    <div id="dropdown" [hidden]="!dropdownOpen" class="z-10 w-full bg-gray-600 text-white divide-y rounded-b-xl shadow text-left">
+      <ul class="text-sm max-h-40 overflow-scroll" aria-labelledby="dropdownDefaultButton">
+        @for (item of faults; track $index) {
+          <li class="block px-4 py-2 border-b-2 border-white" (click)="addFault($index)">
+            {{ item }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="text-base overflow-scroll max-h-40 mt-4">
+      @for (item of faultsList; track $index) {
+        <div class="flex flex-row mx-2">
+          <span class="text-left w-4/5">
+            {{ getFaultText(item) }}
+          </span>
+
+          <span class="w-1/5 text-right"> + {{ getFaultPenalty(item) }} </span>
+        </div>
+      }
+    </div>
+  }
+
+  @if (!isInRun) {
+    <div class="flex text-black bg-kmd p-2 w-full mt-3 rounded-lg items-center">
+      <div class="flex items-center text-left w-full">
+        <input
+          id="link-checkbox"
+          type="checkbox"
+          value="true"
+          (click)="togglePlayCmd()"
+          class="w-6 h-6 text-ff bg-gray-100 border-gray-300 rounded focus:ring-ff dark:focus:ring-ff dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+        />
+        <label for="link-checkbox" class="ms-2 text-gray-900 dark:text-gray-300"> Angriffsbefehl </label>
+      </div>
+
+      @if (!isPlaying) {
+        <ng-icon (click)="playAttackCommand()" class="block m-0 text-right" name="heroPlaySolid" />
+      } @else {
+        <ng-icon (click)="stopAttackCommand()" class="block m-0 text-right" name="heroStopSolid" />
+      }
+    </div>
+
+    <button class="flex text-black bg-kmd p-2 mt-3 w-full rounded-lg items-center" routerLink="./dice" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="text-left w-full"> Positions-Würfler </span>
+      <ng-icon class="block m-0 text-right" name="heroChevronDoubleRight" />
+    </button>
+
+    @if (activeGroupId) {
+      <button class="flex text-black bg-kmd p-2 mt-3 w-full rounded-lg items-center" routerLink="./dice-group" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="text-left w-full"> Gruppen-Positionen auslosen </span>
+        <ng-icon class="block m-0 text-right" name="heroChevronDoubleRight" />
+      </button>
+    }
+
+    <button class="flex text-black bg-kmd p-2 w-full mt-3 rounded-lg items-center" routerLink="./history" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <span class="text-left w-full"> Ergebnisse </span>
+      <ng-icon class="block m-0 text-right" name="heroChevronDoubleRight" />
+    </button>
+  }
+</div>

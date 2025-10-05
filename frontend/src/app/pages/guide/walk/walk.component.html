@@ -1,0 +1,83 @@
+<div class="h-10 flex flex-row justify-start items-center text-center text-lg font-medium" ngClass="text-{{ $navTitleColor() }} bg-{{ $navColor() }}" routerLink="/guide" routerLinkActive="active" ariaCurrentWhenActive="page">
+  <ng-icon name="heroChevronLeftSolid" />
+  <span class="ml-3">Zurück zu den Guides</span>
+</div>
+
+<div class="w-full overflow-y-scroll h-[calc(100vh-2.5rem-4rem)] p-3 text-justify">
+  @switch (id) {
+    @case (getPositionKey(Position.GKDT)) {
+      <guide-gkdt-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @case (getPositionKey(Position.ATRF)) {
+      <guide-atrf-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @case (getPositionKey(Position.ATRM)) {
+      <guide-atrm-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @case (getPositionKey(Position.WTRF)) {
+      <guide-wtrf-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @case (getPositionKey(Position.WTRM)) {
+      <guide-wtrm-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @case (getPositionKey(Position.STRF)) {
+      <guide-strf-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @case (getPositionKey(Position.STRM)) {
+      <guide-strm-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @case (getPositionKey(Position.ME)) {
+      <guide-me-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @case (getPositionKey(Position.MA)) {
+      <guide-ma-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @case ('GRUPPE') {
+      <guide-gruppe-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @case ('BAHN') {
+      <guide-bahn-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @case ('BEWERB') {
+      <guide-bewerb-component [section]="section" (lastSectionEvent)="hideForwardButton($event)" (navColor)="setColor($event)" />
+    }
+    @default {
+      Seite existiert nicht!
+    }
+  }
+</div>
+
+<div class="fixed bottom-0 left-0 z-50 w-full h-16 text-sm group-hover:text-white" ngClass="text-{{ $navTitleColor() }} bg-{{ $navColor() }}">
+  <div class="flex flex-row justify-center h-full mx-auto font-medium">
+    @if (!$showForwardButton() && section == 0) {
+      <button routerLink="/guide" routerLinkActive="active" ariaCurrentWhenActive="page" type="button" class="inline-flex flex-col items-center w-full justify-center px-5 hover:bg-ff group">
+        <ng-icon name="heroInformationCircleSolid" />
+        <span>Zurück zu den Guides</span>
+      </button>
+    } @else {
+      @if (section > 0) {
+        <button (click)="moveForward(false)" type="button" class="inline-flex flex-row items-center w-full justify-center px-5 hover:bg-ff group border-black border-r-[1px]">
+          <ng-icon name="heroArrowLeftSolid" />
+          <span>Zurück</span>
+        </button>
+      } @else {
+        <button routerLink="/guide" routerLinkActive="active" ariaCurrentWhenActive="page" type="button" class="inline-flex flex-col items-center w-full justify-center px-5 hover:bg-ff group border-black border-r-[1px]">
+          <ng-icon name="heroInformationCircleSolid" />
+          <span>Guide</span>
+        </button>
+      }
+
+      @if ($showForwardButton()) {
+        <button (click)="moveForward(true)" type="button" class="inline-flex flex-row items-center w-full justify-center px-5 hover:bg-ff group border-black border-l-[1px]">
+          <span>Weiter</span>
+          <ng-icon name="heroArrowRightSolid" />
+        </button>
+      } @else {
+        <button routerLink="/guide" routerLinkActive="active" ariaCurrentWhenActive="page" type="button" class="inline-flex flex-col items-center w-full justify-center px-5 hover:bg-ff group border-black border-l-[1px]">
+          <ng-icon name="heroInformationCircleSolid" />
+          <span>Guide</span>
+        </button>
+      }
+    }
+  </div>
+</div>

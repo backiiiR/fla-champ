@@ -1,0 +1,17 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Font */
+@import '@fontsource/inter';
+@import '@fontsource/titillium-web';
+
+/* Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global styles that use tailwind css*/
+@layer components {
+  .custom-design {
+    @apply border border-blue-500 hover:bg-blue-100;
+  }
+}

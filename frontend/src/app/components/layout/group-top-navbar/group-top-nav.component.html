@@ -1,0 +1,57 @@
+<div class="h-10 bg-ff title">
+  <button
+    id="groupsidebartoggle"
+    data-drawer-target="groupsidebar"
+    data-drawer-toggle="groupsidebar"
+    aria-controls="groupsidebar"
+    type="button"
+    class="inline-flex items-center p-2 mt-2 ms-3 text-sm text-white rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200"
+  >
+    <ng-icon name="heroBars3BottomLeft" size="2em" aria-hidden="true"></ng-icon>
+
+    &nbsp;&nbsp;
+    <span class="text-center w-full">{{ title }}</span>
+  </button>
+
+  <aside id="groupsidebar" class="fixed top-0 left-0 z-40 w-64 h-screen transition-transform -translate-x-full sm:translate-x-0" aria-label="Sidebar">
+    <a [routerLink]="['/group/select-group']" class="flex p-2 items-center text-white hover:bg-gray-100 group bg-ff">
+      <img class="w-5 h-5 text-white transition duration-75 group-hover:text-gray-900" src="../../../../assets/img/group/fire-station.png" />
+      <span class="ms-3">{{ groupName }}</span>
+      <ng-icon class="text-white transition duration-75 group-hover:text-gray-900 m-auto text-right mr-0" name="heroArrowsRightLeft" size="1.4em"></ng-icon>
+    </a>
+    <div class="h-full px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800">
+      <ul class="space-y-2 font-medium">
+        <li>
+          <a [routerLink]="['/group/overview']" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group">
+            <ng-icon class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900" name="heroSquares2x2" size="2em"></ng-icon>
+            <span class="ms-3">Übersicht</span>
+          </a>
+        </li>
+        <li>
+          <a [routerLink]="['/group/schedules']" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group">
+            <ng-icon class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900" name="heroCalendarDays" size="2em"></ng-icon>
+            <span class="flex-1 ms-3 whitespace-nowrap">Termine</span>
+          </a>
+        </li>
+        <li>
+          <a [routerLink]="['/group/members']" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group">
+            <ng-icon class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900" name="heroUserGroup" size="2em"></ng-icon>
+            <span class="flex-1 ms-3 whitespace-nowrap">Mitglieder</span>
+          </a>
+        </li>
+        <li>
+          <a [routerLink]="['/group/chat']" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group">
+            <ng-icon class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900" name="heroChatBubbleLeftRight" size="2em"></ng-icon>
+            <span class="flex-1 ms-3 whitespace-nowrap">Chat</span>
+          </a>
+        </li>
+        <li>
+          <a [routerLink]="['/group/settings']" class="flex items-center p-2 text-gray-900 rounded-lg hover:bg-gray-100 group">
+            <ng-icon class="w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900" name="heroCog8Tooth" size="2em"></ng-icon>
+            <span class="flex-1 ms-3 whitespace-nowrap">Einstellungen</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+</div>

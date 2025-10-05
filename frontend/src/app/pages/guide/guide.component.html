@@ -1,0 +1,31 @@
+<div class="flex flex-wrap justify-evenly gap-y-4">
+  <div class="w-full text-center shadow-sm">
+    <h1>Allgemein</h1>
+    <hr />
+  </div>
+
+  <div class="shadow-xl rounded-xl relative w-fit" routerLink="./walk/BEWERB" routerLinkActive="active" ariaCurrentWhenActive="page">
+    <img class="rounded-t-xl" src="../../../assets/img/guides/bewerb.png" width="110" alt="ATRF" />
+    <div class="h-6 flex justify-center flex-wrap flex-col content-center text-black text-xs font-semibold">BEWERB</div>
+  </div>
+  <div class="shadow-xl rounded-xl relative w-fit" routerLink="./walk/GRUPPE" routerLinkActive="active" ariaCurrentWhenActive="page">
+    <img class="rounded-t-xl" src="../../../assets/img/guides/gruppe.png" width="110" alt="ATRF" />
+    <div class="h-6 flex justify-center flex-wrap flex-col content-center text-black text-xs font-semibold">GRUPPE</div>
+  </div>
+  <div class="shadow-xl rounded-xl relative w-fit" routerLink="./walk/BAHN" routerLinkActive="active" ariaCurrentWhenActive="page">
+    <img class="rounded-t-xl" src="../../../assets/img/guides/bahn.png" width="110" alt="ATRF" />
+    <div class="h-6 flex justify-center flex-wrap flex-col content-center text-black text-xs font-semibold">BAHN</div>
+  </div>
+
+  <div class="w-full text-center shadow-sm">
+    <h1>Positionen</h1>
+    <hr />
+  </div>
+
+  @for (pos of positionList; track $index) {
+    <div class="shadow-xl rounded-xl relative w-fit" routerLink="./walk/{{ pos }}" routerLinkActive="active" ariaCurrentWhenActive="page">
+      <img class="rounded-t-xl" src="../../../assets/img/positions/{{ pos }}.svg" width="110" alt="GUIDE_IMG" />
+      <div class="h-6 flex justify-center flex-wrap flex-col content-center text-black text-xs font-semibold">{{ pos }}</div>
+    </div>
+  }
+</div>

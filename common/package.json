@@ -1,0 +1,15 @@
+{
+  "name": "@mit231519/fla-app-common",
+  "version": "0.0.3",
+  "private": true,
+  "type": "commonjs",
+  "main": "./src/index.ts",
+  "dependencies": {
+    "bson": "^6.2.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.0"
+  },
+  "devDependencies": {
+    "tslib": "^2.6.2"
+  }
+}

@@ -1,0 +1,40 @@
+@if (this.hasActiveGroup) {
+  <group-top-nav title="Gruppenselektierung" />
+} @else {
+  <div class="h-10 bg-ff">
+    <div class="absolute top-4 right-5" (click)="_router.navigate(['group/settings'])">
+      <ng-icon name="heroCog6Tooth" size="2em" class="w-3 h-3 text-white"></ng-icon>
+    </div>
+  </div>
+}
+
+<div class="bg-ff flex flex-col h-[calc(100vh-2.5rem-4rem)] pl-4 pr-4 justify-center align-middle">
+  <div class="bg-white rounded p-4">
+    @for (group of groupInfo; track $index) {
+      <div class="flex items-center hover:underline py-3" (click)="activateGroup(group['_id'], group['role'])">
+        <img src="../../../../assets/img/group/fire-station.png" />
+        <div class="ml-4">{{ group['name'] }}</div>
+        <div class="ml-auto flex items-center">
+          <ng-icon name="heroChevronRight" class="text-lg"></ng-icon>
+        </div>
+      </div>
+      <hr />
+    }
+
+    <div class="flex items-center hover:underline py-3" (click)="createGroupModal()">
+      <ng-icon name="heroPlusCircle" class="text-3xl text-ff"></ng-icon>
+      <div class="ml-4">Gruppe erstellen</div>
+      <div class="ml-auto flex items-center">
+        <ng-icon name="heroChevronRight" class="text-lg"></ng-icon>
+      </div>
+    </div>
+    <hr />
+    <div class="flex items-center hover:underline py-3" (click)="joinGroupModal()">
+      <ng-icon name="heroEnvelopeOpen" class="text-3xl text-ff"></ng-icon>
+      <div class="ml-4">Über Einladungslink hinzufügen</div>
+      <div class="ml-auto flex items-center">
+        <ng-icon name="heroChevronRight" class="text-lg"></ng-icon>
+      </div>
+    </div>
+  </div>
+</div>
